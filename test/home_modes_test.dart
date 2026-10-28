@@ -55,7 +55,7 @@ void main() {
     vm.dispose();
   });
 
-  testWidgets('Settings opens out of the gear and closes back to Home', (
+  testWidgets('Settings opens from the gear and closes back to Home', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({});

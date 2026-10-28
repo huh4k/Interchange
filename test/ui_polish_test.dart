@@ -53,7 +53,7 @@ void main() {
             loadingPercentage: 42,
             activeMode: PtvMode.metroTram,
             onRefresh: () {},
-            onOpenSettings: (_) {},
+            onOpenSettings: () {},
           ),
           textScale: 1.6,
         ),
@@ -75,7 +75,7 @@ void main() {
             loadingPercentage: 42,
             activeMode: PtvMode.metroTram,
             onRefresh: () {},
-            onOpenSettings: (_) {},
+            onOpenSettings: () {},
           ),
         ),
       );

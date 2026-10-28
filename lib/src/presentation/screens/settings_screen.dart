@@ -174,40 +174,11 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final hsl = HSLColor.fromColor(scheme.primary);
-    final light = hsl
-        .withLightness((hsl.lightness + 0.08).clamp(0.0, 1.0))
-        .toColor();
-    final dark = hsl
-        .withLightness((hsl.lightness - 0.10).clamp(0.0, 1.0))
-        .toColor();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            _BackPill(onTap: () => Navigator.of(context).maybePop()),
-            const Spacer(),
-            Container(
-              width: 44,
-              height: 44,
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [light, dark],
-                ),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: const Icon(
-                Icons.tune_rounded,
-                color: Colors.white,
-                size: 22,
-              ),
-            ),
-          ],
-        ),
+        _BackPill(onTap: () => Navigator.of(context).maybePop()),
         const SizedBox(height: 18),
         Text(
           'Settings',
