@@ -658,7 +658,7 @@ class _HeaderSection extends StatelessWidget {
           isOffline: isOffline,
           onRefresh: viewModel.loadData,
           onOpenSettings: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+            _InstantPageRoute<void>(builder: (_) => const SettingsScreen()),
           ),
         ),
         if (isLoading) ...[
@@ -678,4 +678,16 @@ class _HeaderSection extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A [MaterialPageRoute] that opens and closes with no animation, but keeps
+/// the platform's back gesture (the iOS edge swipe drives the page directly).
+class _InstantPageRoute<T> extends MaterialPageRoute<T> {
+  _InstantPageRoute({required super.builder});
+
+  @override
+  Duration get transitionDuration => Duration.zero;
+
+  @override
+  Duration get reverseTransitionDuration => Duration.zero;
 }

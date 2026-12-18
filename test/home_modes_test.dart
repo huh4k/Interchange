@@ -79,10 +79,9 @@ void main() {
     await tester.pump();
 
     await tester.tap(find.byTooltip('Settings'));
-    await tester.pump(const Duration(milliseconds: 200));
-    // Mid-transition the page is built but not yet painted.
-    expect(find.byType(SettingsScreen, skipOffstage: false), findsOneWidget);
-    await tester.pumpAndSettle();
+    // Settings opens with no transition: one frame and it is fully shown.
+    await tester.pump();
+    expect(find.byType(SettingsScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
     expect(find.text('Only show what you use'), findsOneWidget);
 
@@ -93,4 +92,44 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     vm.dispose();
   });
+
+  testWidgets('On iOS, swiping from the left edge closes Settings', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(1200, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    final vm = TransitViewModel(repository: MockRepositoryForSettings());
+    await vm.initFuture;
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<TransitViewModel>.value(value: vm),
+          ChangeNotifierProvider(
+            create: (_) => ThemeViewModel(SettingsService()),
+          ),
+        ],
+        child: const MaterialApp(home: HomeScreen()),
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pump();
+    expect(find.text('Only show what you use'), findsOneWidget);
+
+    final gesture = await tester.startGesture(const Offset(5, 1200));
+    await gesture.moveBy(const Offset(400, 0));
+    await tester.pump();
+    await gesture.moveBy(const Offset(400, 0));
+    await tester.pump();
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(find.text('Only show what you use'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    vm.dispose();
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
 }
